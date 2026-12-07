@@ -4,52 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Odontologic Jardim Icaraí | Dentista em Icaraí, Niterói</title>
-  <meta name="description" content="Clínica odontológica em Icaraí, Niterói. Nota 4,9 no Google, desde 2013. Ortodontia, implantes, harmonização orofacial, odontopediatria e clareamento. Agende sua avaliação pelo WhatsApp.">
-  <meta name="theme-color" content="#0F2A44">
-
-  <!-- Prévia ao compartilhar no WhatsApp/Instagram -->
+  <meta name="description" content="Clínica odontológica em Icaraí, Niterói, desde 2013. Nota 4,9 no Google com 108 avaliações. Ortodontia, implantes, harmonização orofacial, odontopediatria e clareamento. Agende sua avaliação pelo WhatsApp.">
+  <meta name="theme-color" content="#FAF9F6">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Odontologic Jardim Icaraí | Dentista em Icaraí, Niterói">
   <meta property="og:description" content="Nota 4,9 no Google com 108 avaliações. Atendimento humanizado desde 2013. Agende sua avaliação pelo WhatsApp.">
+  <meta property="og:image" content="logo.png">
   <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="logo.png">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2A44'/%3E%3Cpath d='M20 18c-5 0-8 4-8 9 0 6 3 9 4 15 1 5 2 8 5 8 4 0 3-10 7-10h8c4 0 3 10 7 10 3 0 4-3 5-8 1-6 4-9 4-15 0-5-3-9-8-9-4 0-6 2-10 2s-6-2-10-2z' fill='%23F7F9FA'/%3E%3C/svg%3E">
-
-  <!-- Fontes: preconnect acelera o download -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind via CDN (protótipo) -->
+  <!-- Marca o documento como "com JS" antes de pintar a tela: sem JS, nada fica escondido -->
+  <script>document.documentElement.classList.add('js')</script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            navy: '#0F2A44',
-            teal: { DEFAULT: '#2A7A78', dark: '#1F5F5D', soft: '#E3F0EF' },
-            gold: '#C9A45C',
-            ice: '#F7F9FA',
-            line: '#E6EBEF',
-            ink: '#2B3640',
-            whats: '#25D366'
+            alabaster: '#FAF9F6',
+            sand: '#F2EFE9',
+            ink: '#1A2625',
+            champagne: '#C5A059',
+            whats: { DEFAULT: '#1EBE5D', dark: '#179E4C' }
           },
           fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif']
-          }
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          borderColor: { hair: 'rgba(26,38,37,0.10)' }
         }
       }
     }
   </script>
 
-  <!-- Dados estruturados: ajudam o Google a entender que é uma clínica local -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Dentist",
     "name": "Odontologic - Jardim Icaraí",
+    "image": "logo.png",
     "telephone": "+55-21-2711-1736",
     "address": {
       "@type": "PostalAddress",
@@ -69,37 +67,74 @@
   </script>
 
   <style>
-    /* Espaço para o cabeçalho fixo ao clicar em links internos */
-    section[id] { scroll-margin-top: 72px; }
-    /* Respeita quem prefere menos animação */
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pulse-ring { animation: none !important; } }
-    .pulse-ring { animation: pulse-ring 2.4s ease-out infinite; }
-    @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); } 70%,100% { box-shadow: 0 0 0 16px rgba(37,211,102,0); } }
+    body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    /* Cormorant usa números "antigos" por padrão; forçamos números alinhados */
+    .font-serif { font-variant-numeric: lining-nums; }
+    section[id] { scroll-margin-top: 76px; }
+    .hairline { border: 1px solid rgba(26,38,37,0.10); }
+
+    /* Revelação no scroll: só esconde se o JS estiver ativo */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* Cards: transição discreta */
+    .lift { transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease; }
+    @media (hover: hover) { .lift:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(26,38,37,.35); border-color: rgba(197,160,89,.55); } }
+
+    /* Filtro de especialidades */
+    .spec.is-hidden { display: none; }
+    .spec.is-entering { animation: fadeIn .45s ease both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* Accordion com altura suave (truque do grid 0fr → 1fr) */
+    .faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
+    .faq-panel > div { overflow: hidden; }
+    .faq-item.is-open .faq-panel { grid-template-rows: 1fr; }
+    .faq-item.is-open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform .35s ease; }
+
+    .live-dot { animation: live 2s ease-in-out infinite; }
+    @keyframes live { 50% { opacity: .35; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .lift, .faq-panel, .faq-icon { transition: none; }
+      .live-dot, .spec.is-entering { animation: none; }
+    }
   </style>
 </head>
 
-<body class="bg-ice font-sans text-ink antialiased">
+<body class="bg-alabaster text-ink antialiased">
 
-  <!-- ============ CABEÇALHO FIXO ============ -->
-  <header class="fixed inset-x-0 top-0 z-40 border-b border-line/70 bg-ice/90 backdrop-blur">
-    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-      <a href="#inicio" class="flex items-center gap-2" aria-label="Odontologic, voltar ao início">
-        <span class="grid h-9 w-9 place-items-center rounded-xl bg-navy text-ice">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 3C4.9 3 3 5 3 7.8c0 2.6 1.3 4.1 1.8 6.6.5 2.5.9 6.6 3 6.6 2.2 0 1.6-5.5 4.2-5.5s2 5.5 4.2 5.5c2.1 0 2.5-4.1 3-6.6.5-2.5 1.8-4 1.8-6.6C21 5 19.1 3 16.5 3 14.4 3 13.6 4.2 12 4.2S9.6 3 7.5 3z"/></svg>
-        </span>
-        <span class="leading-tight">
-          <span class="block font-display text-base font-extrabold text-navy">Odontologic</span>
-          <span class="block text-[11px] font-medium uppercase tracking-wider text-teal">Jardim Icaraí</span>
+  <!-- Símbolos reutilizados (definidos uma vez, usados com <use>) -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="i-whats" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.3-1.95 1.36-.5.06-1.13.08-1.82-.11a16.6 16.6 0 0 1-1.65-.61c-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.92-1.13.19-.29.38-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></symbol>
+    <symbol id="i-google" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M4 10h12m-5-5 5 5-5 5"/></symbol>
+  </svg>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="fixed inset-x-0 top-0 z-40 border-b border-hair bg-alabaster/85 backdrop-blur-md">
+    <div class="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-3 px-5">
+      <a href="#inicio" class="flex min-w-0 items-center gap-3" aria-label="Odontologic Jardim Icaraí, voltar ao início">
+        <img src="logo.png" alt="" class="h-11 w-auto rounded-lg object-contain" width="44" height="44"
+             onerror="this.remove()">
+        <span class="min-w-0 leading-none">
+          <span class="block font-serif text-[1.65rem] font-semibold tracking-tight text-ink">Odontologic</span>
+          <span class="mt-1 block text-[9.5px] font-semibold uppercase tracking-[0.32em] text-champagne">Jardim Icaraí</span>
         </span>
       </a>
-      <nav class="hidden items-center gap-7 text-sm font-medium text-ink md:flex" aria-label="Seções">
-        <a href="#especialidades" class="hover:text-teal">Especialidades</a>
-        <a href="#diferenciais" class="hover:text-teal">Diferenciais</a>
-        <a href="#avaliacoes" class="hover:text-teal">Avaliações</a>
-        <a href="#localizacao" class="hover:text-teal">Localização</a>
+      <nav class="hidden items-center gap-8 text-[13px] font-medium text-ink/75 md:flex" aria-label="Seções">
+        <a href="#especialidades" class="transition hover:text-ink">Especialidades</a>
+        <a href="#clinica" class="transition hover:text-ink">A clínica</a>
+        <a href="#avaliacoes" class="transition hover:text-ink">Avaliações</a>
+        <a href="#duvidas" class="transition hover:text-ink">Dúvidas</a>
+        <a href="#localizacao" class="transition hover:text-ink">Localização</a>
       </nav>
       <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odontologic." target="_blank" rel="noopener"
-         class="rounded-full bg-teal px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2">
+         class="shrink-0 rounded-full bg-whats px-4 py-2.5 text-[13px] font-semibold text-ink transition hover:bg-whats-dark hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2">
         Agendar
       </a>
     </div>
@@ -107,357 +142,446 @@
 
   <main>
     <!-- ============ HERO ============ -->
-    <section id="inicio" class="relative overflow-hidden bg-navy pt-16 text-ice">
-      <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal/30 blur-3xl"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-gold/10 blur-3xl"></div>
+    <section id="inicio" class="relative overflow-hidden pt-[68px]">
+      <!-- Desenho arquitetônico de fundo (linhas finas, puramente decorativo) -->
+      <svg aria-hidden="true" class="pointer-events-none absolute -right-28 top-24 h-[520px] w-[520px] text-champagne/30 md:right-0" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width=".8">
+        <circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="110"/>
+        <path d="M40 200h320M200 40v320M87 87l226 226M313 87 87 313"/>
+        <rect x="140" y="140" width="120" height="120"/>
+      </svg>
 
-      <div class="relative mx-auto max-w-6xl px-4 pb-14 pt-10 md:grid md:grid-cols-2 md:items-center md:gap-12 md:pb-24 md:pt-20">
-        <div>
-          <a href="#avaliacoes" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium">
-            <span class="flex text-gold" aria-hidden="true">
-              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg>
-            </span>
-            4,9 no Google · 108 avaliações
-          </a>
+      <div class="relative mx-auto max-w-6xl px-5 pb-16 pt-12 md:grid md:grid-cols-12 md:gap-10 md:pb-28 md:pt-24">
+        <div class="md:col-span-7">
+          <div class="reveal flex flex-wrap items-center gap-2">
+            <a href="#avaliacoes" class="hairline inline-flex items-center gap-2 rounded-full bg-white/70 px-3.5 py-1.5 text-xs font-medium">
+              <svg class="h-3.5 w-3.5 text-champagne" aria-hidden="true"><use href="#i-star"/></svg>
+              4,9 no Google · 108 avaliações
+            </a>
+            <span data-live-badge class="hairline hidden items-center gap-2 rounded-full bg-white/70 px-3.5 py-1.5 text-xs font-medium"></span>
+          </div>
 
-          <h1 class="mt-5 font-display text-[2rem] font-extrabold leading-[1.12] tracking-tight sm:text-4xl md:text-5xl">
-            Seu sorriso cuidado de perto, <span class="text-gold">aqui em Icaraí.</span>
+          <h1 class="reveal mt-7 font-serif text-[2.9rem] font-medium leading-[0.98] tracking-tight text-ink sm:text-6xl md:text-7xl">
+            Seu sorriso, cuidado de perto <em class="font-medium text-champagne">em Icaraí.</em>
           </h1>
 
-          <p class="mt-4 text-base leading-relaxed text-ice/80 md:text-lg">
-            Odontologia completa com atendimento humano, experiência e a tranquilidade de saber exatamente o que vai ser feito, antes de começar.
+          <div class="reveal mt-6 h-px w-16 bg-champagne"></div>
+
+          <p class="reveal mt-6 max-w-xl text-[15.5px] leading-relaxed text-ink/75 md:text-lg">
+            Odontologia completa com atendimento humano, experiência de 18 anos e a tranquilidade de saber exatamente o que vai ser feito, antes de começar.
           </p>
 
-          <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odontologic." target="_blank" rel="noopener"
-               class="inline-flex items-center justify-center gap-2 rounded-full bg-teal px-6 py-4 text-base font-semibold text-white shadow-lg shadow-black/20 transition hover:bg-teal-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-ice">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.3-1.95 1.36-.5.06-1.13.08-1.82-.11a16.6 16.6 0 0 1-1.65-.61c-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.92-1.13.19-.29.38-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+               class="inline-flex items-center justify-center gap-2.5 rounded-full bg-whats px-7 py-4 text-[15px] font-semibold text-ink shadow-[0_14px_30px_-14px_rgba(30,190,93,.7)] transition hover:bg-whats-dark hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2">
+              <svg class="h-5 w-5" aria-hidden="true"><use href="#i-whats"/></svg>
               Agendar avaliação pelo WhatsApp
             </a>
-            <a href="#especialidades" class="inline-flex items-center justify-center gap-1 rounded-full px-6 py-3 text-sm font-semibold text-ice/90 underline-offset-4 hover:underline">
-              Ver especialidades
-              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42L9 13.6V4a1 1 0 0 1 1-1z" clip-rule="evenodd"/></svg>
+            <a href="#especialidades" class="group inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-ink/80 transition hover:text-ink">
+              Conhecer especialidades
+              <svg class="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
           </div>
         </div>
 
-        <!-- Números de autoridade -->
-        <dl class="mt-10 grid grid-cols-2 gap-3 md:mt-0">
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
-            <dt class="text-xs text-ice/70">Nota no Google</dt>
-            <dd class="mt-1 font-display text-3xl font-extrabold text-gold">4,9<span class="text-lg">★</span></dd>
-            <dd class="text-xs text-ice/70">108 avaliações</dd>
+        <!-- Números -->
+        <dl class="reveal mt-14 grid grid-cols-2 border-t border-hair md:col-span-5 md:mt-0 md:self-end md:border-l md:border-t-0 md:pl-10">
+          <div class="border-b border-r border-hair py-5 pr-4 md:border-r-0">
+            <dt class="text-[11px] uppercase tracking-[0.18em] text-ink/55">Google</dt>
+            <dd class="mt-1 font-serif text-4xl font-semibold tracking-tight">4,9<svg class="ml-1 inline-block h-5 w-5 -translate-y-1 text-champagne" aria-hidden="true"><use href="#i-star"/></svg></dd>
           </div>
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
-            <dt class="text-xs text-ice/70">Em Icaraí</dt>
-            <dd class="mt-1 font-display text-3xl font-extrabold">2013</dd>
-            <dd class="text-xs text-ice/70">desde</dd>
+          <div class="border-b border-hair py-5 pl-5">
+            <dt class="text-[11px] uppercase tracking-[0.18em] text-ink/55">Em Icaraí</dt>
+            <dd class="mt-1 font-serif text-4xl font-semibold tracking-tight">2013</dd>
           </div>
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
-            <dt class="text-xs text-ice/70">Pacientes atendidos</dt>
-            <dd class="mt-1 font-display text-3xl font-extrabold">+7.238</dd>
+          <div class="border-r border-hair py-5 pr-4 md:border-r-0">
+            <dt class="text-[11px] uppercase tracking-[0.18em] text-ink/55">Pacientes</dt>
+            <dd class="mt-1 font-serif text-4xl font-semibold tracking-tight">+7.238</dd>
           </div>
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
-            <dt class="text-xs text-ice/70">Experiência</dt>
-            <dd class="mt-1 font-display text-3xl font-extrabold">18 anos</dd>
-            <dd class="text-xs text-ice/70">Brasil e EUA</dd>
+          <div class="py-5 pl-5">
+            <dt class="text-[11px] uppercase tracking-[0.18em] text-ink/55">Experiência</dt>
+            <dd class="mt-1 font-serif text-4xl font-semibold tracking-tight">18 anos</dd>
           </div>
         </dl>
       </div>
     </section>
 
-    <!-- ============ FAIXA DE CONFIANÇA ============ -->
-    <section aria-label="Informações rápidas" class="border-b border-line bg-white">
-      <ul class="mx-auto grid max-w-6xl gap-3 px-4 py-5 text-sm sm:grid-cols-3">
-        <li class="flex items-center gap-3">
-          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-teal-soft text-teal">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.15A50.6 50.6 0 0 0 2.5 9.4L12 4l9.5 5.4c-.6.24-1.2.5-1.76.75M4.26 10.15a50.6 50.6 0 0 1 15.48 0M4.26 10.15V15c0 1.5 3.4 3 7.74 3s7.74-1.5 7.74-3v-4.85"/></svg>
-          </span>
-          <span>Formação <strong class="text-navy">UERJ · UFF · UNESA · UMDNJ</strong></span>
-        </li>
-        <li class="flex items-center gap-3">
-          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-teal-soft text-teal">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.14-7.5 11.25-7.5 11.25S4.5 17.64 4.5 10.5a7.5 7.5 0 1 1 15 0z"/></svg>
-          </span>
-          <span>Av. Sete de Setembro, 317 · <strong class="text-navy">Icaraí</strong></span>
-        </li>
-        <li class="flex items-center gap-3">
-          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-teal-soft text-teal">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.38A1.13 1.13 0 0 1 2.25 17.6V14.25m16.5 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.13c.62 0 1.13-.5 1.09-1.12a17.9 17.9 0 0 0-3.21-9.4 2.06 2.06 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.18v-.96c0-.57-.42-1.05-.98-1.12a48.6 48.6 0 0 0-10.04 0c-.57.07-.98.55-.98 1.12v7.64m12 0V7.57m0 6.68H2.25"/></svg>
-          </span>
-          <span>Com <strong class="text-navy">estacionamento</strong> e acessibilidade</span>
-        </li>
-      </ul>
-    </section>
+    <!-- ============ ESPECIALIDADES (com filtro) ============ -->
+    <section id="especialidades" class="bg-sand py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="reveal md:flex md:items-end md:justify-between md:gap-10">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-champagne">Especialidades</p>
+            <h2 class="mt-3 font-serif text-[2.4rem] font-medium leading-[1.02] tracking-tight md:text-5xl">Tudo o que o seu sorriso precisa, em um só lugar</h2>
+          </div>
+          <p class="mt-4 max-w-sm text-[15px] leading-relaxed text-ink/70 md:mt-0">Escolha uma área e fale direto com a nossa equipe, já com o tratamento na mensagem.</p>
+        </div>
 
-    <!-- ============ ESPECIALIDADES ============ -->
-    <section id="especialidades" class="py-16 md:py-24">
-      <div class="mx-auto max-w-6xl px-4">
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal">Especialidades</p>
-        <h2 class="mt-2 font-display text-2xl font-extrabold leading-tight text-navy md:text-4xl">Tudo o que o seu sorriso precisa, em um só lugar</h2>
-        <p class="mt-3 max-w-2xl text-base text-ink/80">Toque na especialidade que você procura e fale direto com a nossa equipe.</p>
+        <!-- Abas de filtro: rolam na horizontal no celular -->
+        <div class="reveal -mx-5 mt-9 overflow-x-auto px-5 [scrollbar-width:none]">
+          <div role="tablist" aria-label="Filtrar especialidades" class="flex w-max gap-2">
+            <button role="tab" aria-selected="true" data-filter="todos" class="filter-btn rounded-full border border-ink bg-ink px-4 py-2.5 text-[13px] font-medium text-alabaster transition">Todos os Tratamentos</button>
+            <button role="tab" aria-selected="false" data-filter="estetica" class="filter-btn rounded-full border border-hair bg-white/60 px-4 py-2.5 text-[13px] font-medium text-ink transition">Estética &amp; Reabilitação</button>
+            <button role="tab" aria-selected="false" data-filter="clinica" class="filter-btn rounded-full border border-hair bg-white/60 px-4 py-2.5 text-[13px] font-medium text-ink transition">Clínica &amp; Prevenção</button>
+          </div>
+        </div>
 
-        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- 1 -->
-          <article class="flex flex-col rounded-2xl border border-line bg-white p-5 shadow-sm">
-            <span class="grid h-11 w-11 place-items-center rounded-xl bg-teal-soft text-teal">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.04A11.96 11.96 0 0 1 3.6 6 12 12 0 0 0 3 9.75c0 5.6 3.82 10.3 9 11.62 5.18-1.33 9-6.03 9-11.62 0-1.31-.21-2.57-.6-3.75h-.15c-3.2 0-6.1-1.25-8.25-3.29z"/></svg>
-            </span>
-            <h3 class="mt-4 font-display text-lg font-bold text-navy">Odontologia Geral e Prevenção</h3>
-            <p class="mt-1.5 flex-1 text-sm leading-relaxed text-ink/80">Limpeza, check-up, restaurações e preservação dental para manter sua saúde bucal em dia.</p>
-            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20tenho%20interesse%20em%20Odontologia%20Geral%20e%20Preven%C3%A7%C3%A3o.%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-teal hover:text-teal-dark">Quero saber mais <span aria-hidden="true">→</span></a>
+        <div id="spec-grid" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+          <article data-cat="clinica" class="spec reveal lift hairline flex flex-col rounded-2xl bg-alabaster p-6">
+            <div class="flex items-baseline justify-between">
+              <span class="font-serif text-2xl italic text-champagne">01</span>
+              <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/45">Clínica &amp; Prevenção</span>
+            </div>
+            <h3 class="mt-6 font-serif text-[1.7rem] font-semibold leading-tight tracking-tight">Odontologia Geral e Prevenção</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink/70">Limpeza, check-up, restaurações e preservação dental para manter sua saúde bucal em dia.</p>
+            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20tenho%20interesse%20em%20Odontologia%20Geral%20e%20Preven%C3%A7%C3%A3o.%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" class="group mt-6 inline-flex items-center gap-2 border-t border-hair pt-4 text-[13px] font-semibold">Agendar esta especialidade <svg class="h-4 w-4 text-champagne transition group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
-          <!-- 2 -->
-          <article class="flex flex-col rounded-2xl border border-line bg-white p-5 shadow-sm">
-            <span class="grid h-11 w-11 place-items-center rounded-xl bg-teal-soft text-teal">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M3 12h18M6 9v6m4-6v6m4-6v6m4-6v6"/></svg>
-            </span>
-            <h3 class="mt-4 font-display text-lg font-bold text-navy">Ortodontia e Alinhadores</h3>
-            <p class="mt-1.5 flex-1 text-sm leading-relaxed text-ink/80">Dentes alinhados com aparelho fixo ou alinhadores estéticos, quase invisíveis no dia a dia.</p>
-            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20tenho%20interesse%20em%20Ortodontia%20e%20Alinhadores.%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-teal hover:text-teal-dark">Quero saber mais <span aria-hidden="true">→</span></a>
+          <article data-cat="clinica" class="spec reveal lift hairline flex flex-col rounded-2xl bg-alabaster p-6">
+            <div class="flex items-baseline justify-between">
+              <span class="font-serif text-2xl italic text-champagne">02</span>
+              <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/45">Clínica &amp; Prevenção</span>
+            </div>
+            <h3 class="mt-6 font-serif text-[1.7rem] font-semibold leading-tight tracking-tight">Ortodontia e Alinhadores</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink/70">Dentes alinhados com aparelho fixo ou alinhadores estéticos, discretos no dia a dia.</p>
+            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20tenho%20interesse%20em%20Ortodontia%20e%20Alinhadores.%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" class="group mt-6 inline-flex items-center gap-2 border-t border-hair pt-4 text-[13px] font-semibold">Agendar esta especialidade <svg class="h-4 w-4 text-champagne transition group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
-          <!-- 3 -->
-          <article class="flex flex-col rounded-2xl border border-line bg-white p-5 shadow-sm">
-            <span class="grid h-11 w-11 place-items-center rounded-xl bg-teal-soft text-teal">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.8 15.9 9 18.75l-.8-2.85a4.5 4.5 0 0 0-3.1-3.1L2.25 12l2.85-.8a4.5 4.5 0 0 0 3.1-3.1L9 5.25l.8 2.85a4.5 4.5 0 0 0 3.1 3.1l2.85.8-2.85.8a4.5 4.5 0 0 0-3.1 3.1zM18.26 8.72 18 9.75l-.26-1.03a3.38 3.38 0 0 0-2.46-2.46L14.25 6l1.03-.26a3.38 3.38 0 0 0 2.46-2.46L18 2.25l.26 1.03a3.38 3.38 0 0 0 2.46 2.46l1.03.26-1.03.26a3.38 3.38 0 0 0-2.46 2.46z"/></svg>
-            </span>
-            <h3 class="mt-4 font-display text-lg font-bold text-navy">Harmonização Orofacial</h3>
-            <p class="mt-1.5 flex-1 text-sm leading-relaxed text-ink/80">Estética facial com naturalidade e segurança, sempre respeitando os traços que são só seus.</p>
-            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20tenho%20interesse%20em%20Harmoniza%C3%A7%C3%A3o%20Orofacial.%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-teal hover:text-teal-dark">Quero saber mais <span aria-hidden="true">→</span></a>
+          <article data-cat="estetica" class="spec reveal lift hairline flex flex-col rounded-2xl bg-alabaster p-6">
+            <div class="flex items-baseline justify-between">
+              <span class="font-serif text-2xl italic text-champagne">03</span>
+              <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/45">Estética &amp; Reabilitação</span>
+            </div>
+            <h3 class="mt-6 font-serif text-[1.7rem] font-semibold leading-tight tracking-tight">Harmonização Orofacial</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink/70">Estética facial com naturalidade e segurança, respeitando os traços que são só seus.</p>
+            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20tenho%20interesse%20em%20Harmoniza%C3%A7%C3%A3o%20Orofacial.%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" class="group mt-6 inline-flex items-center gap-2 border-t border-hair pt-4 text-[13px] font-semibold">Agendar esta especialidade <svg class="h-4 w-4 text-champagne transition group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
-          <!-- 4 -->
-          <article class="flex flex-col rounded-2xl border border-line bg-white p-5 shadow-sm">
-            <span class="grid h-11 w-11 place-items-center rounded-xl bg-teal-soft text-teal">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.18 15.18a4.5 4.5 0 0 1-6.36 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM9.75 9.75c0 .41-.17.75-.37.75S9 10.16 9 9.75 9.17 9 9.38 9s.37.34.37.75zm5.25 0c0 .41-.17.75-.37.75s-.38-.34-.38-.75.17-.75.38-.75.37.34.37.75z"/></svg>
-            </span>
-            <h3 class="mt-4 font-display text-lg font-bold text-navy">Odontopediatria</h3>
-            <p class="mt-1.5 flex-1 text-sm leading-relaxed text-ink/80">Atendimento paciente e acolhedor para crianças, com orientação para toda a família.</p>
-            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20tenho%20interesse%20em%20Odontopediatria.%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-teal hover:text-teal-dark">Quero saber mais <span aria-hidden="true">→</span></a>
+          <article data-cat="clinica" class="spec reveal lift hairline flex flex-col rounded-2xl bg-alabaster p-6">
+            <div class="flex items-baseline justify-between">
+              <span class="font-serif text-2xl italic text-champagne">04</span>
+              <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/45">Clínica &amp; Prevenção</span>
+            </div>
+            <h3 class="mt-6 font-serif text-[1.7rem] font-semibold leading-tight tracking-tight">Odontopediatria</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink/70">Atendimento paciente e acolhedor para crianças, com orientação para toda a família.</p>
+            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20tenho%20interesse%20em%20Odontopediatria.%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" class="group mt-6 inline-flex items-center gap-2 border-t border-hair pt-4 text-[13px] font-semibold">Agendar esta especialidade <svg class="h-4 w-4 text-champagne transition group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
-          <!-- 5 -->
-          <article class="flex flex-col rounded-2xl border border-line bg-white p-5 shadow-sm">
-            <span class="grid h-11 w-11 place-items-center rounded-xl bg-teal-soft text-teal">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3c-2.6 0-4.5 2-4.5 4.6 0 2.4 1.2 3.4 1.6 5.4M16 3c2.6 0 4.5 2 4.5 4.6 0 2.4-1.2 3.4-1.6 5.4M8 3c1.6 0 2.4 1 4 1s2.4-1 4-1M9 13h6m-5 3h4m-3.5 3h3"/></svg>
-            </span>
-            <h3 class="mt-4 font-display text-lg font-bold text-navy">Implantes e Reabilitação Oral</h3>
-            <p class="mt-1.5 flex-1 text-sm leading-relaxed text-ink/80">Segurança e conforto para voltar a mastigar e sorrir com confiança.</p>
-            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20tenho%20interesse%20em%20Implantes%20e%20Reabilita%C3%A7%C3%A3o%20Oral.%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-teal hover:text-teal-dark">Quero saber mais <span aria-hidden="true">→</span></a>
+          <article data-cat="estetica" class="spec reveal lift hairline flex flex-col rounded-2xl bg-alabaster p-6">
+            <div class="flex items-baseline justify-between">
+              <span class="font-serif text-2xl italic text-champagne">05</span>
+              <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/45">Estética &amp; Reabilitação</span>
+            </div>
+            <h3 class="mt-6 font-serif text-[1.7rem] font-semibold leading-tight tracking-tight">Implantes e Reabilitação Oral</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink/70">Segurança e conforto para voltar a mastigar e sorrir com confiança.</p>
+            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20tenho%20interesse%20em%20Implantes%20e%20Reabilita%C3%A7%C3%A3o%20Oral.%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" class="group mt-6 inline-flex items-center gap-2 border-t border-hair pt-4 text-[13px] font-semibold">Agendar esta especialidade <svg class="h-4 w-4 text-champagne transition group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
-          <!-- 6 -->
-          <article class="flex flex-col rounded-2xl border border-line bg-white p-5 shadow-sm">
-            <span class="grid h-11 w-11 place-items-center rounded-xl bg-teal-soft text-teal">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.36.39-1.59 1.59M21 12h-2.25m-.39 6.36-1.59-1.59M12 18.75V21m-4.77-4.23-1.59 1.59M5.25 12H3m4.23-4.77L5.64 5.64M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0z"/></svg>
-            </span>
-            <h3 class="mt-4 font-display text-lg font-bold text-navy">Estética Dental e Clareamento</h3>
-            <p class="mt-1.5 flex-1 text-sm leading-relaxed text-ink/80">Um sorriso mais claro e harmônico, com planejamento individualizado para o seu caso.</p>
-            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20tenho%20interesse%20em%20Est%C3%A9tica%20Dental%20e%20Clareamento.%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-teal hover:text-teal-dark">Quero saber mais <span aria-hidden="true">→</span></a>
+          <article data-cat="estetica" class="spec reveal lift hairline flex flex-col rounded-2xl bg-alabaster p-6">
+            <div class="flex items-baseline justify-between">
+              <span class="font-serif text-2xl italic text-champagne">06</span>
+              <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/45">Estética &amp; Reabilitação</span>
+            </div>
+            <h3 class="mt-6 font-serif text-[1.7rem] font-semibold leading-tight tracking-tight">Estética Dental e Clareamento</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-ink/70">Um sorriso mais claro e harmônico, com planejamento individualizado para o seu caso.</p>
+            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20tenho%20interesse%20em%20Est%C3%A9tica%20Dental%20e%20Clareamento.%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" class="group mt-6 inline-flex items-center gap-2 border-t border-hair pt-4 text-[13px] font-semibold">Agendar esta especialidade <svg class="h-4 w-4 text-champagne transition group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ DIFERENCIAIS ============ -->
-    <section id="diferenciais" class="bg-white py-16 md:py-24">
-      <div class="mx-auto max-w-6xl px-4 md:grid md:grid-cols-5 md:gap-12">
-        <div class="md:col-span-2">
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal">Diferenciais</p>
-          <h2 class="mt-2 font-display text-2xl font-extrabold leading-tight text-navy md:text-4xl">Por que pacientes de Icaraí escolhem a Odontologic</h2>
-          <p class="mt-3 text-base text-ink/80">Desde 2013 cuidando de famílias de Niterói com o mesmo princípio: você precisa se sentir seguro em cada etapa.</p>
+    <!-- ============ A CLÍNICA: BENTO GRID ============ -->
+    <section id="clinica" class="py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="reveal max-w-2xl">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-champagne">Diferenciais &amp; estrutura</p>
+          <h2 class="mt-3 font-serif text-[2.4rem] font-medium leading-[1.02] tracking-tight md:text-5xl">Por que pacientes de Icaraí escolhem a Odontologic</h2>
         </div>
 
-        <ul class="mt-8 space-y-4 md:col-span-3 md:mt-0">
-          <li class="flex gap-4 rounded-2xl bg-ice p-5">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy text-gold">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.49-2.1-4.5-4.69-4.5-1.93 0-3.6 1.13-4.31 2.73-.72-1.6-2.38-2.73-4.31-2.73C5.1 3.75 3 5.76 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
-            </span>
-            <div>
-              <h3 class="font-display font-bold text-navy">Atendimento humanizado</h3>
-              <p class="mt-1 text-sm leading-relaxed text-ink/80">Acolhimento de verdade, inclusive para quem tem medo de dentista. Aqui o seu ritmo é respeitado.</p>
+        <div class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-[auto_auto_auto] md:gap-4">
+
+          <!-- A: Atendimento humanizado (grande) -->
+          <article class="reveal lift hairline relative col-span-2 overflow-hidden rounded-2xl bg-white p-6 md:row-span-2 md:p-8">
+            <svg aria-hidden="true" class="absolute -bottom-6 -right-6 h-44 w-44 text-champagne/40" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width=".8">
+              <path d="M10 150 A140 140 0 0 1 150 10"/><path d="M40 150 A110 110 0 0 1 150 40"/><path d="M70 150 A80 80 0 0 1 150 70"/><path d="M100 150 A50 50 0 0 1 150 100"/>
+              <path d="M10 150h140V10"/>
+            </svg>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.25em] text-ink/45">Acolhimento</p>
+            <h3 class="mt-4 font-serif text-[2rem] font-semibold leading-[1.05] tracking-tight md:text-[2.6rem]">Atendimento humanizado, inclusive para quem tem medo de dentista.</h3>
+            <p class="relative mt-4 max-w-md text-sm leading-relaxed text-ink/70">Aqui o seu ritmo é respeitado. Da recepção ao consultório, cada detalhe é pensado para você se sentir seguro e à vontade.</p>
+          </article>
+
+          <!-- B: Nota Google -->
+          <article class="reveal lift hairline flex flex-col justify-between rounded-2xl bg-ink p-5 text-alabaster md:p-6">
+            <svg class="h-5 w-5" aria-hidden="true"><use href="#i-google"/></svg>
+            <div class="mt-8">
+              <p class="font-serif text-5xl font-semibold leading-none tracking-tight">4,9<svg class="ml-1 inline-block h-5 w-5 -translate-y-1 text-champagne" aria-hidden="true"><use href="#i-star"/></svg></p>
+              <p class="mt-2 text-[12px] text-alabaster/70">Nota no Google</p>
             </div>
-          </li>
-          <li class="flex gap-4 rounded-2xl bg-ice p-5">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy text-gold">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.1c0-1.13-.84-2.09-1.97-2.18a48.4 48.4 0 0 0-1.12-.08m-5.8 0a2.25 2.25 0 0 0-.07.56c0 .41.34.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.07-.56m-5.86 0A2.25 2.25 0 0 1 13.5 2.25H15a2.25 2.25 0 0 1 2.16 1.6m-5.86 0c-.38.02-.75.05-1.12.08C9.05 4.02 8.25 4.98 8.25 6.1V8.25m0 0H4.88c-.62 0-1.13.5-1.13 1.13v10.12c0 .62.5 1.13 1.13 1.13h9.75c.62 0 1.12-.5 1.12-1.13V9.38c0-.62-.5-1.13-1.12-1.13H8.25zM6.75 12h.01v.01h-.01V12zm0 3h.01v.01h-.01V15zm0 3h.01v.01h-.01V18z"/></svg>
-            </span>
-            <div>
-              <h3 class="font-display font-bold text-navy">Plano de tratamento explicado</h3>
-              <p class="mt-1 text-sm leading-relaxed text-ink/80">Você entende cada etapa antes de iniciar. Sem surpresas, sem pressa, com decisões tomadas junto com você.</p>
+          </article>
+
+          <!-- C: Avaliações -->
+          <article class="reveal lift hairline flex flex-col justify-between rounded-2xl bg-sand p-5 md:p-6">
+            <div class="flex gap-0.5 text-champagne" aria-hidden="true">
+              <svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg><svg class="h-3.5 w-3.5"><use href="#i-star"/></svg>
             </div>
-          </li>
-          <li class="flex gap-4 rounded-2xl bg-ice p-5">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy text-gold">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 0 1 3 3h-15a3 3 0 0 1 3-3m9 0v-3.38c0-.62-.5-1.12-1.13-1.12h-.87m-6 4.5v-3.38c0-.62.5-1.12 1.13-1.12h.87m4.5 0V11.4c0-.6-.24-1.15-.64-1.56m0 0A5.98 5.98 0 0 0 18 5.25V3.5M15.14 9.84A6 6 0 0 1 12 10.5c-1.15 0-2.23-.33-3.14-.66M6 3.5v1.75a6 6 0 0 0 2.86 4.6"/></svg>
-            </span>
-            <div>
-              <h3 class="font-display font-bold text-navy">Equipe experiente</h3>
-              <p class="mt-1 text-sm leading-relaxed text-ink/80">18 anos de experiência no Brasil e nos EUA, com formação pela UERJ, UFF, UNESA e UMDNJ.</p>
+            <div class="mt-8">
+              <p class="font-serif text-5xl font-semibold leading-none tracking-tight">108</p>
+              <p class="mt-2 text-[12px] text-ink/65">avaliações positivas</p>
             </div>
-          </li>
-          <li class="flex gap-4 rounded-2xl bg-ice p-5">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-navy text-gold">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.38c0-.62.5-1.12 1.13-1.12h2.25c.62 0 1.12.5 1.12 1.12V21M3 3h12m-.75 4.5H21"/></svg>
-            </span>
-            <div>
-              <h3 class="font-display font-bold text-navy">Conforto do começo ao fim</h3>
-              <p class="mt-1 text-sm leading-relaxed text-ink/80">Edifício com estacionamento e acessibilidade, no coração de Icaraí.</p>
+          </article>
+
+          <!-- D: Plano explicado -->
+          <article class="reveal lift hairline col-span-2 rounded-2xl bg-white p-6">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.25em] text-ink/45">Transparência</p>
+            <h3 class="mt-3 font-serif text-[1.65rem] font-semibold leading-tight tracking-tight">Plano de tratamento explicado etapa por etapa</h3>
+            <!-- Micro-diagrama: etapas -->
+            <div aria-hidden="true" class="relative mt-5 flex items-center justify-between">
+              <span class="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-champagne/45"></span>
+              <span class="relative h-2.5 w-2.5 rounded-full bg-champagne"></span>
+              <span class="relative h-2.5 w-2.5 rounded-full border border-champagne bg-alabaster"></span>
+              <span class="relative h-2.5 w-2.5 rounded-full border border-champagne bg-alabaster"></span>
+              <span class="relative h-2.5 w-2.5 rounded-full border border-champagne bg-alabaster"></span>
             </div>
-          </li>
-        </ul>
+            <p class="mt-3 text-sm leading-relaxed text-ink/70">Você entende cada passo antes de iniciar. Sem surpresas e sem pressa.</p>
+          </article>
+
+          <!-- E: Near Offices (localização) -->
+          <article class="reveal lift hairline relative col-span-2 overflow-hidden rounded-2xl bg-sand p-6 md:col-span-2 md:row-span-1">
+            <div class="flex items-start justify-between gap-6">
+              <div>
+                <p class="text-[10px] font-semibold uppercase tracking-[0.25em] text-ink/45">Estrutura</p>
+                <h3 class="mt-3 font-serif text-[1.65rem] font-semibold leading-tight tracking-tight">Edifício Near Offices, Sala 1602</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink/70">Av. Sete de Setembro, 317 · Icaraí. Com estacionamento e acessibilidade.</p>
+              </div>
+              <!-- Micro-diagrama: fachada com o 16º andar marcado -->
+              <svg aria-hidden="true" class="h-28 w-16 shrink-0 text-ink/35" viewBox="0 0 60 110" fill="none" stroke="currentColor" stroke-width=".8">
+                <rect x="8" y="4" width="44" height="102"/>
+                <path d="M8 16h44M8 28h44M8 40h44M8 52h44M8 64h44M8 76h44M8 88h44M30 4v102"/>
+                <rect x="8" y="16" width="44" height="12" fill="#C5A059" fill-opacity=".35" stroke="#C5A059"/>
+                <path d="M0 106h60"/>
+              </svg>
+            </div>
+          </article>
+
+          <!-- F: Equipe -->
+          <article class="reveal lift hairline col-span-2 rounded-2xl bg-white p-6 md:col-span-2">
+            <div class="flex items-end justify-between gap-4">
+              <div>
+                <p class="text-[10px] font-semibold uppercase tracking-[0.25em] text-ink/45">Equipe experiente</p>
+                <p class="mt-3 font-serif text-5xl font-semibold leading-none tracking-tight">18 anos</p>
+                <p class="mt-2 text-sm text-ink/70">de experiência no Brasil e nos EUA</p>
+              </div>
+              <p class="text-right text-[11px] font-semibold uppercase leading-5 tracking-[0.18em] text-champagne">UERJ<br>UFF<br>UNESA<br>UMDNJ</p>
+            </div>
+          </article>
+
+          <!-- G: Desde 2013 -->
+          <article class="reveal lift hairline col-span-2 flex items-center justify-between rounded-2xl bg-ink p-6 text-alabaster md:col-span-4 md:px-8">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-[0.25em] text-alabaster/55">Desde 2013 em Icaraí</p>
+              <p class="mt-3 font-serif text-5xl font-semibold leading-none tracking-tight">+7.238</p>
+              <p class="mt-2 text-sm text-alabaster/70">pacientes atendidos</p>
+            </div>
+            <svg aria-hidden="true" class="h-20 w-20 text-champagne/60" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width=".8">
+              <circle cx="40" cy="40" r="36"/><circle cx="40" cy="40" r="24"/><circle cx="40" cy="40" r="12"/><path d="M40 0v80M0 40h80"/>
+            </svg>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- ============ AVALIAÇÕES ============ -->
-    <section id="avaliacoes" class="py-16 md:py-24">
-      <div class="mx-auto max-w-6xl px-4">
-        <div class="text-center">
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal">Avaliações reais</p>
-          <h2 class="mt-2 font-display text-2xl font-extrabold leading-tight text-navy md:text-4xl">Mais de 100 avaliações positivas no Google</h2>
-          <div class="mt-5 inline-flex items-center gap-3 rounded-2xl border border-line bg-white px-5 py-3 shadow-sm">
-            <span class="font-display text-4xl font-extrabold text-navy">4,9</span>
-            <span class="text-left">
-              <span class="flex text-gold" aria-label="5 estrelas">
-                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg>
+    <section id="avaliacoes" class="bg-sand py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="reveal md:flex md:items-end md:justify-between md:gap-10">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-champagne">Avaliações reais</p>
+            <h2 class="mt-3 font-serif text-[2.4rem] font-medium leading-[1.02] tracking-tight md:text-5xl">Mais de 100 avaliações positivas no Google</h2>
+          </div>
+          <div class="mt-6 flex items-center gap-4 md:mt-0">
+            <span class="font-serif text-6xl font-semibold leading-none tracking-tight">4,9</span>
+            <span>
+              <span class="flex gap-0.5 text-champagne" aria-label="5 estrelas">
+                <svg class="h-4 w-4" aria-hidden="true"><use href="#i-star"/></svg><svg class="h-4 w-4" aria-hidden="true"><use href="#i-star"/></svg><svg class="h-4 w-4" aria-hidden="true"><use href="#i-star"/></svg><svg class="h-4 w-4" aria-hidden="true"><use href="#i-star"/></svg><svg class="h-4 w-4" aria-hidden="true"><use href="#i-star"/></svg>
               </span>
-              <span class="block text-xs text-ink/70">108 avaliações no Google</span>
+              <span class="mt-1 block text-xs text-ink/60">108 avaliações no Google</span>
             </span>
           </div>
         </div>
 
         <div class="mt-10 grid gap-4 md:grid-cols-3">
-          <!-- Depoimento 1 -->
-          <figure class="flex flex-col rounded-2xl border border-line bg-white p-5 shadow-sm">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <span class="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-teal to-navy font-display text-sm font-bold text-white" aria-hidden="true">RP</span>
-                <div>
-                  <p class="font-semibold text-navy">Renata Peres Paula</p>
-                  <p class="flex text-gold" aria-label="5 estrelas"><span aria-hidden="true">★★★★★</span></p>
-                </div>
-              </div>
-              <!-- Selo Google -->
-              <svg class="h-6 w-6" viewBox="0 0 48 48" aria-label="Avaliação do Google" role="img"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
-            </div>
-            <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-ink/85">
-              “Consultório acolhedor e carinhoso demais! Desde a recepção até os consultórios! Um agradecimento muito especial à Dra. Carolina Ferraro que torna minha vinda super agradável mesmo com o pânico que tenho de dentista! Sou cliente desde 2018 e não troco por nada!”
-            </blockquote>
+          <figure class="reveal lift hairline flex flex-col rounded-2xl bg-alabaster p-6">
+            <span class="font-serif text-6xl leading-none text-champagne" aria-hidden="true">“</span>
+            <blockquote class="-mt-4 flex-1 font-serif text-[1.3rem] leading-snug text-ink">Consultório acolhedor e carinhoso demais! Desde a recepção até os consultórios! Um agradecimento muito especial à Dra. Carolina Ferraro que torna minha vinda super agradável mesmo com o pânico que tenho de dentista! Sou cliente desde 2018 e não troco por nada!</blockquote>
+            <figcaption class="mt-6 flex items-center justify-between border-t border-hair pt-4">
+              <span class="flex items-center gap-3">
+                <span class="grid h-10 w-10 place-items-center rounded-full bg-ink text-[12px] font-semibold tracking-wider text-champagne" aria-hidden="true">RP</span>
+                <span class="text-sm font-semibold">Renata Peres Paula</span>
+              </span>
+              <svg class="h-5 w-5" role="img" aria-label="Avaliação do Google"><use href="#i-google"/></svg>
+            </figcaption>
           </figure>
-          <!-- Depoimento 2 -->
-          <figure class="flex flex-col rounded-2xl border border-line bg-white p-5 shadow-sm">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <span class="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-gold to-[#9C7A3A] font-display text-sm font-bold text-white" aria-hidden="true">RE</span>
-                <div>
-                  <p class="font-semibold text-navy">Roseli Espindola Fonseca</p>
-                  <p class="flex text-gold" aria-label="5 estrelas"><span aria-hidden="true">★★★★★</span></p>
-                </div>
-              </div>
-              <svg class="h-6 w-6" viewBox="0 0 48 48" aria-label="Avaliação do Google" role="img"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
-            </div>
-            <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-ink/85">
-              “Eu super indico a clínica Odontologic! Lugar acolhedor, profissionais competentes e atenciosos. Eu e minha filha somos pacientes da Dra. Carolina, ela é uma ótima pessoa e excelente profissional. Explica todos os procedimentos com detalhes e passa muita segurança e tranquilidade.”
-            </blockquote>
+          <figure class="reveal lift hairline flex flex-col rounded-2xl bg-alabaster p-6">
+            <span class="font-serif text-6xl leading-none text-champagne" aria-hidden="true">“</span>
+            <blockquote class="-mt-4 flex-1 font-serif text-[1.3rem] leading-snug text-ink">Eu super indico a clínica Odontologic! Lugar acolhedor, profissionais competentes e atenciosos. Eu e minha filha somos pacientes da Dra. Carolina, ela é uma ótima pessoa e excelente profissional. Explica todos os procedimentos com detalhes e passa muita segurança e tranquilidade.</blockquote>
+            <figcaption class="mt-6 flex items-center justify-between border-t border-hair pt-4">
+              <span class="flex items-center gap-3">
+                <span class="grid h-10 w-10 place-items-center rounded-full bg-champagne text-[12px] font-semibold tracking-wider text-ink" aria-hidden="true">RE</span>
+                <span class="text-sm font-semibold">Roseli Espindola Fonseca</span>
+              </span>
+              <svg class="h-5 w-5" role="img" aria-label="Avaliação do Google"><use href="#i-google"/></svg>
+            </figcaption>
           </figure>
-          <!-- Depoimento 3 -->
-          <figure class="flex flex-col rounded-2xl border border-line bg-white p-5 shadow-sm">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <span class="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-navy to-[#24507A] font-display text-sm font-bold text-white" aria-hidden="true">SV</span>
-                <div>
-                  <p class="font-semibold text-navy">Sharlene Vitilinda</p>
-                  <p class="flex text-gold" aria-label="5 estrelas"><span aria-hidden="true">★★★★★</span></p>
-                </div>
-              </div>
-              <svg class="h-6 w-6" viewBox="0 0 48 48" aria-label="Avaliação do Google" role="img"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
-            </div>
-            <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-ink/85">
-              “Sem palavras pra expressar o meu agradecimento e meu carinho por cada uma. Me acolherem com tanto carinho, atenção e amor. Quando cheguei angustiada fui acolhida de forma tão calorosa que até meu choro se tornou em sorriso.”
-            </blockquote>
+          <figure class="reveal lift hairline flex flex-col rounded-2xl bg-alabaster p-6">
+            <span class="font-serif text-6xl leading-none text-champagne" aria-hidden="true">“</span>
+            <blockquote class="-mt-4 flex-1 font-serif text-[1.3rem] leading-snug text-ink">Sem palavras pra expressar o meu agradecimento e meu carinho por cada uma. Me acolherem com tanto carinho, atenção e amor. Quando cheguei angustiada fui acolhida de forma tão calorosa que até meu choro se tornou em sorriso.</blockquote>
+            <figcaption class="mt-6 flex items-center justify-between border-t border-hair pt-4">
+              <span class="flex items-center gap-3">
+                <span class="grid h-10 w-10 place-items-center rounded-full border border-champagne bg-alabaster text-[12px] font-semibold tracking-wider text-ink" aria-hidden="true">SV</span>
+                <span class="text-sm font-semibold">Sharlene Vitilinda</span>
+              </span>
+              <svg class="h-5 w-5" role="img" aria-label="Avaliação do Google"><use href="#i-google"/></svg>
+            </figcaption>
           </figure>
         </div>
 
-        <div class="mt-8 text-center">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Odontologic%20Jardim%20Icara%C3%AD%2C%20Av.%20Sete%20de%20Setembro%2C%20317%2C%20Icara%C3%AD%2C%20Niter%C3%B3i%20-%20RJ%2C%2024230-251" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-navy/20 bg-white px-5 py-3 text-sm font-semibold text-navy transition hover:border-navy">
+        <div class="reveal mt-10 text-center">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Odontologic%20Jardim%20Icara%C3%AD%2C%20Av.%20Sete%20de%20Setembro%2C%20317%2C%20Icara%C3%AD%2C%20Niter%C3%B3i%20-%20RJ%2C%2024230-251" target="_blank" rel="noopener" class="group inline-flex items-center gap-2 border-b border-ink/30 pb-1 text-sm font-semibold transition hover:border-champagne">
             Ver todas as avaliações no Google
-            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06z" clip-rule="evenodd"/></svg>
+            <svg class="h-4 w-4 text-champagne transition group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ============ COMO FUNCIONA ============ -->
-    <section aria-labelledby="como-funciona" class="bg-navy py-16 text-ice md:py-20">
-      <div class="mx-auto max-w-6xl px-4">
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Primeira consulta</p>
-        <h2 id="como-funciona" class="mt-2 font-display text-2xl font-extrabold leading-tight md:text-4xl">Como funciona, do primeiro “oi” ao seu plano</h2>
-        <ol class="mt-8 grid gap-4 md:grid-cols-3">
-          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
-            <span class="font-display text-3xl font-extrabold text-gold">1</span>
-            <h3 class="mt-2 font-display text-lg font-bold">Você chama no WhatsApp</h3>
-            <p class="mt-1 text-sm text-ice/75">Conte o que precisa e escolha o melhor horário para você.</p>
+    <!-- ============ PRIMEIRA CONSULTA ============ -->
+    <section aria-labelledby="primeira" class="py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="reveal max-w-2xl">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-champagne">Primeira consulta</p>
+          <h2 id="primeira" class="mt-3 font-serif text-[2.4rem] font-medium leading-[1.02] tracking-tight md:text-5xl">Do primeiro “oi” ao seu plano de tratamento</h2>
+        </div>
+        <ol class="mt-10 grid border-t border-hair md:grid-cols-3">
+          <li class="reveal border-b border-hair py-7 md:border-b-0 md:border-r md:pr-8">
+            <span class="font-serif text-xl italic text-champagne">i.</span>
+            <h3 class="mt-2 font-serif text-[1.6rem] font-semibold tracking-tight">Você chama no WhatsApp</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink/70">Conte o que precisa e escolha o melhor horário para você.</p>
           </li>
-          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
-            <span class="font-display text-3xl font-extrabold text-gold">2</span>
-            <h3 class="mt-2 font-display text-lg font-bold">Fazemos a avaliação</h3>
-            <p class="mt-1 text-sm text-ice/75">Sem pressa, explicando com calma tudo o que encontramos.</p>
+          <li class="reveal border-b border-hair py-7 md:border-b-0 md:border-r md:px-8">
+            <span class="font-serif text-xl italic text-champagne">ii.</span>
+            <h3 class="mt-2 font-serif text-[1.6rem] font-semibold tracking-tight">Fazemos a avaliação</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink/70">Sem pressa, explicando com calma tudo o que encontramos.</p>
           </li>
-          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
-            <span class="font-display text-3xl font-extrabold text-gold">3</span>
-            <h3 class="mt-2 font-display text-lg font-bold">Você recebe seu plano</h3>
-            <p class="mt-1 text-sm text-ice/75">Cada etapa do tratamento explicada, para você decidir com tranquilidade.</p>
+          <li class="reveal py-7 md:pl-8">
+            <span class="font-serif text-xl italic text-champagne">iii.</span>
+            <h3 class="mt-2 font-serif text-[1.6rem] font-semibold tracking-tight">Você recebe seu plano</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink/70">Cada etapa explicada, para você decidir com tranquilidade.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ============ LOCALIZAÇÃO ============ -->
-    <section id="localizacao" class="py-16 md:py-24">
-      <div class="mx-auto max-w-6xl px-4 md:grid md:grid-cols-2 md:gap-10">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-teal">Localização</p>
-          <h2 class="mt-2 font-display text-2xl font-extrabold leading-tight text-navy md:text-4xl">No coração de Icaraí</h2>
+    <!-- ============ FAQ ============ -->
+    <section id="duvidas" class="bg-sand py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-5 md:grid md:grid-cols-12 md:gap-12">
+        <div class="reveal md:col-span-4">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-champagne">Dúvidas frequentes</p>
+          <h2 class="mt-3 font-serif text-[2.4rem] font-medium leading-[1.02] tracking-tight md:text-5xl">Antes de agendar</h2>
+          <p class="mt-4 text-sm leading-relaxed text-ink/70">Não encontrou sua dúvida? Nossa equipe responde pelo WhatsApp.</p>
+        </div>
 
-          <address class="mt-5 not-italic leading-relaxed">
-            <strong class="text-navy">Edifício Near Offices</strong><br>
+        <div class="mt-8 border-t border-hair md:col-span-8 md:mt-0">
+          <div class="faq-item reveal border-b border-hair">
+            <h3><button type="button" class="faq-btn flex w-full items-center justify-between gap-6 py-5 text-left" aria-expanded="false" aria-controls="faq-1">
+              <span class="font-serif text-[1.35rem] font-semibold leading-snug tracking-tight">Como funciona a primeira avaliação?</span>
+              <svg class="faq-icon h-5 w-5 shrink-0 text-champagne" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>
+            </button></h3>
+            <div id="faq-1" class="faq-panel" role="region"><div><p class="pb-6 pr-10 text-sm leading-relaxed text-ink/75">Você agenda pelo WhatsApp e, no consultório, conversamos com calma sobre o que te incomoda. Depois do exame, explicamos o que encontramos e apresentamos o plano de tratamento etapa por etapa, para você decidir sem pressa.</p></div></div>
+          </div>
+          <div class="faq-item reveal border-b border-hair">
+            <h3><button type="button" class="faq-btn flex w-full items-center justify-between gap-6 py-5 text-left" aria-expanded="false" aria-controls="faq-2">
+              <span class="font-serif text-[1.35rem] font-semibold leading-snug tracking-tight">O atendimento é com hora marcada?</span>
+              <svg class="faq-icon h-5 w-5 shrink-0 text-champagne" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>
+            </button></h3>
+            <div id="faq-2" class="faq-panel" role="region"><div><p class="pb-6 pr-10 text-sm leading-relaxed text-ink/75">Sim. Os horários são combinados com antecedência pelo WhatsApp (21) 99217-5431 ou pelo telefone (21) 2711-1736, para que você seja atendido com tranquilidade. Às segundas e quintas atendemos até as 21h, o que facilita para quem trabalha durante o dia.</p></div></div>
+          </div>
+          <div class="faq-item reveal border-b border-hair">
+            <h3><button type="button" class="faq-btn flex w-full items-center justify-between gap-6 py-5 text-left" aria-expanded="false" aria-controls="faq-3">
+              <span class="font-serif text-[1.35rem] font-semibold leading-snug tracking-tight">Tenho medo de dentista. Vou ser bem acolhido?</span>
+              <svg class="faq-icon h-5 w-5 shrink-0 text-champagne" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>
+            </button></h3>
+            <div id="faq-3" class="faq-panel" role="region"><div><p class="pb-6 pr-10 text-sm leading-relaxed text-ink/75">Sim. O atendimento humanizado é a base da clínica, e muitos dos nossos pacientes chegaram com receio. Explicamos cada procedimento antes de começar e respeitamos o seu ritmo.</p></div></div>
+          </div>
+          <div class="faq-item reveal border-b border-hair">
+            <h3><button type="button" class="faq-btn flex w-full items-center justify-between gap-6 py-5 text-left" aria-expanded="false" aria-controls="faq-4">
+              <span class="font-serif text-[1.35rem] font-semibold leading-snug tracking-tight">É fácil chegar ao Near Offices?</span>
+              <svg class="faq-icon h-5 w-5 shrink-0 text-champagne" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>
+            </button></h3>
+            <div id="faq-4" class="faq-panel" role="region"><div><p class="pb-6 pr-10 text-sm leading-relaxed text-ink/75">Sim. Estamos no Edifício Near Offices, Av. Sete de Setembro, 317, Sala 1602, em Icaraí. O edifício tem estacionamento e acessibilidade. Use o botão “Como chegar” abaixo para abrir a rota no Google Maps.</p></div></div>
+          </div>
+          <div class="faq-item reveal border-b border-hair">
+            <h3><button type="button" class="faq-btn flex w-full items-center justify-between gap-6 py-5 text-left" aria-expanded="false" aria-controls="faq-5">
+              <span class="font-serif text-[1.35rem] font-semibold leading-snug tracking-tight">Quais são as formas de pagamento?</span>
+              <svg class="faq-icon h-5 w-5 shrink-0 text-champagne" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>
+            </button></h3>
+            <div id="faq-5" class="faq-panel" role="region"><div><p class="pb-6 pr-10 text-sm leading-relaxed text-ink/75">As condições são apresentadas junto com o seu plano de tratamento, de acordo com cada caso. Para saber as opções disponíveis, fale com a nossa equipe pelo <a class="font-semibold underline decoration-champagne underline-offset-4" href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20as%20formas%20de%20pagamento%20da%20Odontologic." target="_blank" rel="noopener">WhatsApp</a>.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOCALIZAÇÃO ============ -->
+    <section id="localizacao" class="py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-5 md:grid md:grid-cols-2 md:gap-12">
+        <div class="reveal">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-champagne">Localização</p>
+          <h2 class="mt-3 font-serif text-[2.4rem] font-medium leading-[1.02] tracking-tight md:text-5xl">No coração de Icaraí</h2>
+
+          <address class="mt-6 not-italic leading-relaxed text-ink/80">
+            <span class="font-semibold text-ink">Edifício Near Offices</span><br>
             Av. Sete de Setembro, 317, Sala 1602<br>
             Icaraí, Niterói - RJ · CEP 24230-251
           </address>
-          <p class="mt-2 text-sm text-teal">Com estacionamento e acessibilidade.</p>
+          <p class="mt-2 text-sm text-ink/60">Com estacionamento e acessibilidade.</p>
 
-          <h3 class="mt-7 font-display font-bold text-navy">Horário de atendimento</h3>
-          <ul id="horarios" class="mt-3 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white text-sm">
-            <li data-days="1,4" class="flex justify-between px-4 py-3"><span>Segunda e Quinta</span><span class="font-semibold text-navy">13h30 às 21h00</span></li>
-            <li data-days="2,5" class="flex justify-between px-4 py-3"><span>Terça e Sexta</span><span class="font-semibold text-navy">09h30 às 18h00</span></li>
-            <li data-days="3" class="flex justify-between px-4 py-3"><span>Quarta</span><span class="font-semibold text-navy">09h00 às 18h00</span></li>
-            <li data-days="0,6" class="flex justify-between px-4 py-3 text-ink/60"><span>Sábado e Domingo</span><span>Fechado</span></li>
+          <div class="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h3 class="font-serif text-2xl font-semibold tracking-tight">Horário de atendimento</h3>
+            <span data-live-badge class="hidden items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold"></span>
+          </div>
+          <ul id="horarios" class="mt-4 border-t border-hair text-sm">
+            <li data-days="1,4" class="flex items-center justify-between border-b border-hair px-1 py-3.5"><span class="day">Segunda e Quinta</span><span class="font-semibold tabular-nums">13h30 às 21h00</span></li>
+            <li data-days="2,5" class="flex items-center justify-between border-b border-hair px-1 py-3.5"><span class="day">Terça e Sexta</span><span class="font-semibold tabular-nums">09h30 às 18h00</span></li>
+            <li data-days="3" class="flex items-center justify-between border-b border-hair px-1 py-3.5"><span class="day">Quarta</span><span class="font-semibold tabular-nums">09h00 às 18h00</span></li>
+            <li data-days="0,6" class="flex items-center justify-between border-b border-hair px-1 py-3.5 text-ink/50"><span class="day">Sábado e Domingo</span><span>Fechado</span></li>
           </ul>
 
-          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Odontologic%20Jardim%20Icara%C3%AD%2C%20Av.%20Sete%20de%20Setembro%2C%20317%2C%20Icara%C3%AD%2C%20Niter%C3%B3i%20-%20RJ%2C%2024230-251" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full border border-navy/20 bg-white px-5 py-3.5 text-sm font-semibold text-navy transition hover:border-navy">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.5 3.5 4.87-2.43c.38-.2.63-.59.63-1.01V4.84c0-.84-.88-1.38-1.63-1.01l-3.87 1.94a1.13 1.13 0 0 1-1 0L9.5 3.25a1.13 1.13 0 0 0-1 0L3.63 5.68c-.38.2-.63.59-.63 1.01v12.47c0 .84.88 1.38 1.63 1.01l3.87-1.94a1.13 1.13 0 0 1 1 0l5 2.5c.32.16.69.16 1 0z"/></svg>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Odontologic%20Jardim%20Icara%C3%AD%2C%20Av.%20Sete%20de%20Setembro%2C%20317%2C%20Icara%C3%AD%2C%20Niter%C3%B3i%20-%20RJ%2C%2024230-251" target="_blank" rel="noopener" class="hairline inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold transition hover:border-champagne">
               Como chegar
+              <svg class="h-4 w-4 text-champagne" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
-            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odontologic." target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full bg-teal px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-teal-dark">
+            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odontologic." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-whats px-6 py-3.5 text-sm font-semibold text-ink transition hover:bg-whats-dark hover:text-white">
+              <svg class="h-4 w-4" aria-hidden="true"><use href="#i-whats"/></svg>
               Agendar avaliação
             </a>
           </div>
         </div>
 
-        <div class="mt-8 overflow-hidden rounded-2xl border border-line bg-line shadow-sm md:mt-0">
-          <iframe title="Mapa da Odontologic em Icaraí, Niterói"
+        <div class="reveal hairline mt-10 overflow-hidden rounded-2xl bg-sand md:mt-0">
+          <iframe title="Mapa da Odontologic na Av. Sete de Setembro, Icaraí, Niterói"
                   src="https://www.google.com/maps?q=Odontologic%20Jardim%20Icara%C3%AD%2C%20Av.%20Sete%20de%20Setembro%2C%20317%2C%20Icara%C3%AD%2C%20Niter%C3%B3i%20-%20RJ%2C%2024230-251&amp;output=embed"
-                  class="h-72 w-full md:h-full md:min-h-[420px]" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0"></iframe>
+                  class="h-80 w-full grayscale-[35%] md:h-full md:min-h-[480px]" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0"></iframe>
         </div>
       </div>
     </section>
 
     <!-- ============ CTA FINAL ============ -->
-    <section class="px-4 pb-16 md:pb-24">
-      <div class="mx-auto max-w-4xl rounded-3xl bg-gradient-to-br from-teal to-navy px-6 py-12 text-center text-white shadow-xl md:px-12">
-        <h2 class="font-display text-2xl font-extrabold leading-tight md:text-4xl">Pronto para cuidar do seu sorriso?</h2>
-        <p class="mx-auto mt-3 max-w-xl text-ice/85">Agende sua avaliação agora. A resposta é rápida pelo WhatsApp.</p>
+    <section class="px-5 pb-20 md:pb-28">
+      <div class="reveal relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-ink px-6 py-14 text-center text-alabaster md:px-16 md:py-20">
+        <svg aria-hidden="true" class="pointer-events-none absolute left-1/2 top-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 text-champagne/15" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width=".8">
+          <circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="90"/>
+        </svg>
+        <p class="relative text-[11px] font-semibold uppercase tracking-[0.3em] text-champagne">Odontologic · Jardim Icaraí</p>
+        <h2 class="relative mt-4 font-serif text-[2.5rem] font-medium leading-[1.02] tracking-tight md:text-6xl">Pronto para cuidar do seu sorriso?</h2>
+        <p class="relative mx-auto mt-4 max-w-md text-[15px] text-alabaster/70">Agende sua avaliação agora. A resposta é rápida pelo WhatsApp.</p>
         <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odontologic." target="_blank" rel="noopener"
-           class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-4 font-semibold text-navy shadow-lg transition hover:bg-ice sm:w-auto">
-          <svg class="h-5 w-5 text-whats" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.3-1.95 1.36-.5.06-1.13.08-1.82-.11a16.6 16.6 0 0 1-1.65-.61c-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.92-1.13.19-.29.38-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+           class="relative mt-9 inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-whats px-5 py-4 text-[15px] font-semibold text-ink transition hover:bg-whats-dark hover:text-white sm:w-auto">
+          <svg class="h-5 w-5" aria-hidden="true"><use href="#i-whats"/></svg>
           Falar com a Odontologic
         </a>
       </div>
@@ -465,54 +589,139 @@
   </main>
 
   <!-- ============ RODAPÉ ============ -->
-  <footer class="border-t border-line bg-white pb-28 pt-12 text-sm md:pb-12">
-    <div class="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-3">
-      <div>
-        <p class="font-display text-lg font-extrabold text-navy">Odontologic - Jardim Icaraí</p>
-        <p class="mt-2 text-ink/75">Odontologia humanizada em Icaraí desde 2013.</p>
-        <p class="mt-3 font-medium text-navy">CRO-RJ · EPAO 3301/RJ</p>
+  <footer class="border-t border-hair bg-sand pb-28 pt-14 text-sm md:pb-14">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-3">
+          <img src="logo.png" alt="" class="h-11 w-auto rounded-lg object-contain" width="44" height="44" onerror="this.remove()">
+          <span class="leading-none">
+            <span class="block font-serif text-[1.65rem] font-semibold tracking-tight">Odontologic</span>
+            <span class="mt-1 block text-[9.5px] font-semibold uppercase tracking-[0.32em] text-champagne">Jardim Icaraí</span>
+          </span>
+        </div>
+        <p class="mt-4 max-w-xs leading-relaxed text-ink/65">Odontologia humanizada em Icaraí desde 2013.</p>
+        <p class="mt-4 text-[12px] font-semibold uppercase tracking-[0.18em] text-ink/80">CRO-RJ · EPAO 3301/RJ</p>
       </div>
-      <div>
-        <p class="font-semibold text-navy">Contato</p>
-        <ul class="mt-2 space-y-1.5 text-ink/80">
-          <li>WhatsApp: <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odontologic." target="_blank" rel="noopener" class="font-medium text-teal hover:underline">(21) 99217-5431</a></li>
-          <li>Telefone: <a href="tel:+552127111736" class="font-medium text-teal hover:underline">(21) 2711-1736</a></li>
-          <li>Instagram: <a href="https://instagram.com/odontologic.jardim.icarai" target="_blank" rel="noopener" class="font-medium text-teal hover:underline">@odontologic.jardim.icarai</a></li>
+      <div class="md:col-span-3">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.25em] text-ink/50">Contato</p>
+        <ul class="mt-3 space-y-2 text-ink/80">
+          <li><a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odontologic." target="_blank" rel="noopener" class="hover:text-ink">WhatsApp (21) 99217-5431</a></li>
+          <li><a href="tel:+552127111736" class="hover:text-ink">Telefone (21) 2711-1736</a></li>
+          <li><a href="https://instagram.com/odontologic.jardim.icarai" target="_blank" rel="noopener" class="hover:text-ink">@odontologic.jardim.icarai</a></li>
         </ul>
       </div>
-      <div>
-        <p class="font-semibold text-navy">Endereço</p>
-        <p class="mt-2 text-ink/80">Edifício Near Offices<br>Av. Sete de Setembro, 317, Sala 1602<br>Icaraí, Niterói - RJ · CEP 24230-251</p>
+      <div class="md:col-span-4">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.25em] text-ink/50">Endereço</p>
+        <p class="mt-3 leading-relaxed text-ink/80">Edifício Near Offices<br>Av. Sete de Setembro, 317, Sala 1602<br>Icaraí, Niterói - RJ · CEP 24230-251</p>
       </div>
     </div>
-    <div class="mx-auto mt-10 max-w-6xl border-t border-line px-4 pt-6 text-xs text-ink/55">
+    <div class="mx-auto mt-12 flex max-w-6xl flex-col gap-1 border-t border-hair px-5 pt-6 text-[11px] text-ink/50 sm:flex-row sm:justify-between">
       <p>© <span id="ano">2026</span> Odontologic - Jardim Icaraí.</p>
-      <p class="mt-1">Protótipo demonstrativo desenvolvido para apresentação.</p>
+      <p>Protótipo demonstrativo desenvolvido para apresentação.</p>
     </div>
   </footer>
 
-  <!-- ============ BOTÃO FLUTUANTE WHATSAPP ============ -->
+  <!-- ============ WHATSAPP FLUTUANTE ============ -->
   <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odontologic." target="_blank" rel="noopener"
      aria-label="Agendar avaliação pelo WhatsApp"
-     class="pulse-ring fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-whats text-white shadow-xl transition hover:scale-105">
-    <svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.3-1.95 1.36-.5.06-1.13.08-1.82-.11a16.6 16.6 0 0 1-1.65-.61c-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.92-1.13.19-.29.38-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+     class="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-whats text-white shadow-[0_12px_28px_-10px_rgba(26,38,37,.55)] ring-4 ring-alabaster/80 transition hover:scale-105 hover:bg-whats-dark">
+    <svg class="h-7 w-7" aria-hidden="true"><use href="#i-whats"/></svg>
   </a>
 
   <script>
-    // Ano automático no rodapé
+  (function () {
     document.getElementById('ano').textContent = new Date().getFullYear();
 
-    // Destaca o horário de hoje (no fuso de Niterói)
-    (function () {
-      var nomes = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-      var hoje = nomes[new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'America/Sao_Paulo' }).format(new Date())];
-      document.querySelectorAll('#horarios li').forEach(function (li) {
-        if (li.dataset.days.split(',').map(Number).indexOf(hoje) !== -1) {
-          li.classList.add('bg-teal-soft');
-          li.firstElementChild.insertAdjacentHTML('beforeend', ' <span class="ml-1 rounded-full bg-teal px-2 py-0.5 text-[10px] font-semibold uppercase text-white">Hoje</span>');
-        }
+    /* ---------- Revelação suave no scroll ---------- */
+    var reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('is-visible'); });
+    }
+
+    /* ---------- Filtro de especialidades ---------- */
+    var btns = document.querySelectorAll('.filter-btn');
+    var cards = document.querySelectorAll('.spec');
+    var ON = ['bg-ink', 'text-alabaster', 'border-ink'];
+    var OFF = ['bg-white/60', 'text-ink', 'border-hair'];
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.dataset.filter;
+        btns.forEach(function (b) {
+          var active = b === btn;
+          b.setAttribute('aria-selected', active);
+          b.classList.remove.apply(b.classList, active ? OFF : ON);
+          b.classList.add.apply(b.classList, active ? ON : OFF);
+        });
+        cards.forEach(function (c) {
+          var show = f === 'todos' || c.dataset.cat === f;
+          c.classList.toggle('is-hidden', !show);
+          c.classList.remove('is-entering');
+          if (show) { void c.offsetWidth; c.classList.add('is-entering', 'is-visible'); }
+        });
       });
-    })();
+    });
+
+    /* ---------- FAQ em accordion ---------- */
+    document.querySelectorAll('.faq-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.closest('.faq-item');
+        var open = !item.classList.contains('is-open');
+        item.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open);
+      });
+    });
+
+    /* ---------- Horário ao vivo (fuso de Niterói) ---------- */
+    // Horários em minutos desde 00h00. 0 = domingo ... 6 = sábado
+    var HOURS = {
+      1: [810, 1260], 4: [810, 1260],   // seg e qui: 13h30 às 21h00
+      2: [570, 1080], 5: [570, 1080],   // ter e sex: 09h30 às 18h00
+      3: [540, 1080]                    // qua: 09h00 às 18h00
+    };
+    var DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+    function fmt(min) { var h = Math.floor(min / 60), m = min % 60; return String(h).padStart(2, '0') + 'h' + String(m).padStart(2, '0'); }
+
+    var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+    var get = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
+    var day = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[get('weekday')];
+    var now = parseInt(get('hour'), 10) * 60 + parseInt(get('minute'), 10);
+
+    var today = HOURS[day];
+    var isOpen = today && now >= today[0] && now < today[1];
+    var label;
+    if (isOpen) {
+      label = 'Aberto agora · até ' + fmt(today[1]);
+    } else if (today && now < today[0]) {
+      label = 'Próximo atendimento: hoje, ' + fmt(today[0]);
+    } else {
+      for (var i = 1; i <= 7; i++) {
+        var d = (day + i) % 7;
+        if (HOURS[d]) { label = 'Próximo atendimento: ' + (i === 1 ? 'amanhã' : DIAS[d]) + ', ' + fmt(HOURS[d][0]); break; }
+      }
+    }
+
+    document.querySelectorAll('[data-live-badge]').forEach(function (el) {
+      el.innerHTML = '<span class="live-dot inline-block h-2 w-2 rounded-full ' + (isOpen ? 'bg-whats' : 'bg-champagne') + '"></span>' + label;
+      el.classList.remove('hidden');
+      el.classList.add('inline-flex');
+      if (!el.classList.contains('hairline')) el.classList.add(isOpen ? 'bg-whats/15' : 'bg-champagne/15');
+    });
+
+    document.querySelectorAll('#horarios li').forEach(function (li) {
+      if (li.dataset.days.split(',').map(Number).indexOf(day) !== -1) {
+        li.classList.add('bg-white', 'font-medium');
+        li.classList.remove('text-ink/50');
+        li.querySelector('.day').insertAdjacentHTML('beforeend', ' <span class="ml-2 rounded-full bg-ink px-2 py-0.5 align-middle text-[9px] font-semibold uppercase tracking-[0.15em] text-champagne">Hoje</span>');
+      }
+    });
+  })();
   </script>
 </body>
 </html>
