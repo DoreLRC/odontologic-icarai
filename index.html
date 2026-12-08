@@ -69,7 +69,7 @@
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Friday"], "opens": "09:30", "closes": "18:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "09:00", "closes": "18:00" }
     ],
-    "employee": { "@type": "Person", "name": "Dra. Carolina Ferraro", "jobTitle": "Cirurgiã-Dentista" },
+    "founder": { "@type": "Person", "name": "Dra. Carolina Ferraro", "jobTitle": "Cirurgiã-Dentista, Fundadora e Coordenadora Técnica", "identifier": "CRO/RJ 34765" },
     "knowsAbout": ["Odontologia Geral", "Ortodontia", "Alinhadores", "Harmonização Orofacial", "Odontopediatria", "Implantes Dentários", "Clareamento Dental"],
     "sameAs": ["https://instagram.com/odontologic.jardim.icarai"]
   }
@@ -110,13 +110,31 @@
     .plus { transition: transform .35s ease; }
 
     .live-dot { animation: live 2s ease-in-out infinite; }
+
+    /* Botão "pílula cinética": brilho diagonal que atravessa o botão */
+    .btn-kinetic { position: relative; overflow: hidden; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+    .btn-kinetic::after {
+      content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.5) 50%, transparent 65%);
+      transform: translateX(-130%);
+    }
+    .btn-kinetic.btn-auto::after { animation: shimmer-auto 6s ease-in-out 2.5s infinite; }
+    @media (hover: hover) { .btn-kinetic:hover::after { animation: shimmer .9s ease forwards; } }
+    @keyframes shimmer { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+    @keyframes shimmer-auto { 0%, 78% { transform: translateX(-130%); } 96%, 100% { transform: translateX(130%); } }
+
+    /* Faixa contínua */
+    .marquee-track { display: flex; width: max-content; animation: marquee 42s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
     @keyframes live { 50% { opacity: .35; } }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .js .reveal { opacity: 1; transform: none; transition: none; }
       .lift, .expand, .plus, .photo img { transition: none; }
-      .live-dot, .spec.is-entering { animation: none; }
+      .live-dot, .spec.is-entering, .marquee-track { animation: none; }
+      .btn-kinetic::after { display: none; }
     }
   </style>
 </head>
@@ -154,7 +172,7 @@
       <div class="flex shrink-0 items-center gap-3">
         <span data-live-pill class="hairline hidden items-center gap-2 whitespace-nowrap rounded-full bg-white/60 px-3 py-1.5 text-[12px] font-medium empty:!hidden sm:inline-flex lg:hidden xl:inline-flex"></span>
         <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odontologic." target="_blank" rel="noopener"
-           class="inline-flex items-center gap-2 rounded-full bg-whats px-4 py-2.5 text-[13px] font-semibold text-forest transition hover:bg-whats-dark hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
+           class="btn-kinetic inline-flex items-center gap-2 rounded-full bg-whats px-4 py-2.5 text-[13px] font-semibold text-forest transition active:scale-[0.97] hover:bg-whats-dark hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
           <svg class="h-4 w-4" aria-hidden="true"><use href="#i-whats"/></svg>
           <span class="sm:hidden">Agendar</span><span class="hidden sm:inline">Agendar no WhatsApp</span>
         </a>
@@ -186,9 +204,9 @@
 
           <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odontologic." target="_blank" rel="noopener"
-               class="inline-flex items-center justify-center gap-2.5 rounded-full bg-whats px-7 py-4 text-[15px] font-semibold text-forest shadow-[0_14px_30px_-14px_rgba(30,190,93,.75)] transition hover:bg-whats-dark hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
-              <svg class="h-5 w-5" aria-hidden="true"><use href="#i-whats"/></svg>
-              Agendar avaliação pelo WhatsApp
+               class="btn-auto btn-kinetic group inline-flex items-center justify-between gap-4 rounded-full bg-whats py-2 pl-7 pr-2 text-[15px] font-semibold text-forest shadow-[0_14px_30px_-14px_rgba(30,190,93,.75)] transition duration-300 hover:-translate-y-0.5 hover:bg-whats-dark hover:text-white active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
+              <span><span class="sm:hidden">Agendar avaliação</span><span class="hidden sm:inline">Agendar avaliação pelo WhatsApp</span></span>
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-forest text-alabaster transition duration-300 group-hover:translate-x-1"><svg class="h-5 w-5" aria-hidden="true"><use href="#i-whats"/></svg></span>
             </a>
             <a href="#necessidade" class="group inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-forest/80 transition hover:text-forest">
               Como podemos ajudar
@@ -218,9 +236,17 @@
           </div>
           <figcaption class="absolute inset-x-4 bottom-0 rounded-xl border border-white/60 bg-alabaster/90 px-5 py-4 shadow-lg backdrop-blur-md md:-left-8 md:right-8">
             <span class="block font-serif text-[1.45rem] font-semibold leading-tight tracking-tight">Dra. Carolina Ferraro</span>
-            <span class="mt-0.5 block text-[12px] text-forest/65">Cirurgiã-Dentista · Odontologic Jardim Icaraí</span>
+            <span class="mt-0.5 block text-[12px] text-forest/65">Cirurgiã-Dentista · CRO/RJ 34765</span>
           </figcaption>
         </figure>
+      </div>
+
+      <!-- Faixa contínua (duas cópias idênticas: a animação anda 50% e recomeça sem "pulo") -->
+      <div class="marquee overflow-hidden border-y border-champagne/30 bg-forest py-3.5 text-alabaster md:py-4" role="region" aria-label="Tratamentos e diferenciais">
+        <div class="marquee-track text-[11px] font-semibold uppercase tracking-[0.28em] md:text-[12px]">
+          <ul class="flex shrink-0 items-center"><li class="flex items-center whitespace-nowrap">Odontologia Estética<span class="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-champagne md:mx-8" aria-hidden="true"></span></li><li class="flex items-center whitespace-nowrap">Implantes Dentários<span class="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-champagne md:mx-8" aria-hidden="true"></span></li><li class="flex items-center whitespace-nowrap">Clareamento a Laser<span class="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-champagne md:mx-8" aria-hidden="true"></span></li><li class="flex items-center whitespace-nowrap">Endodontia<span class="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-champagne md:mx-8" aria-hidden="true"></span></li><li class="flex items-center whitespace-nowrap">Prótese Dentária<span class="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-champagne md:mx-8" aria-hidden="true"></span></li><li class="flex items-center whitespace-nowrap">Atendimento Humanizado<span class="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-champagne md:mx-8" aria-hidden="true"></span></li><li class="flex items-center whitespace-nowrap">CRO/RJ 34765<span class="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-champagne md:mx-8" aria-hidden="true"></span></li><li class="flex items-center whitespace-nowrap">Icaraí, Niterói<span class="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-champagne md:mx-8" aria-hidden="true"></span></li></ul>
+          <ul class="flex shrink-0 items-center" aria-hidden="true"><li class="flex items-center whitespace-nowrap">Odontologia Estética<span class="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-champagne md:mx-8" aria-hidden="true"></span></li><li class="flex items-center whitespace-nowrap">Implantes Dentários<span class="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-champagne md:mx-8" aria-hidden="true"></span></li><li class="flex items-center whitespace-nowrap">Clareamento a Laser<span class="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-champagne md:mx-8" aria-hidden="true"></span></li><li class="flex items-center whitespace-nowrap">Endodontia<span class="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-champagne md:mx-8" aria-hidden="true"></span></li><li class="flex items-center whitespace-nowrap">Prótese Dentária<span class="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-champagne md:mx-8" aria-hidden="true"></span></li><li class="flex items-center whitespace-nowrap">Atendimento Humanizado<span class="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-champagne md:mx-8" aria-hidden="true"></span></li><li class="flex items-center whitespace-nowrap">CRO/RJ 34765<span class="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-champagne md:mx-8" aria-hidden="true"></span></li><li class="flex items-center whitespace-nowrap">Icaraí, Niterói<span class="mx-6 inline-block h-1.5 w-1.5 rotate-45 bg-champagne md:mx-8" aria-hidden="true"></span></li></ul>
+        </div>
       </div>
 
       <!-- Faixa de números -->
@@ -255,53 +281,53 @@
 
         <ul class="mt-10 space-y-3 md:col-span-7 md:mt-0">
           <li class="reveal">
-            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20sobre%20clareamento%20e%20est%C3%A9tica%20dental.%20Podemos%20agendar%20uma%20avalia%C3%A7%C3%A3o%3F" target="_blank" rel="noopener" class="lift group flex items-start gap-5 rounded-2xl border border-white/10 p-5 hover:bg-white/5 md:p-6">
+            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20sobre%20clareamento%20e%20est%C3%A9tica%20dental.%20Podemos%20agendar%20uma%20avalia%C3%A7%C3%A3o%3F" target="_blank" rel="noopener" class="lift group flex items-start gap-4 rounded-2xl border border-white/10 p-5 hover:bg-white/5 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne md:gap-5 md:p-6">
               <span class="font-serif text-2xl italic text-champagne">01</span>
               <span class="flex-1">
                 <span class="block font-serif text-[1.45rem] font-semibold leading-tight">Quero um sorriso mais claro e harmônico</span>
                 <span class="mt-1 block text-sm text-alabaster/65">Clareamento e estética dental com planejamento individual.</span>
               </span>
-              <svg class="mt-2 h-5 w-5 shrink-0 text-champagne transition group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow"/></svg>
+              <span class="grid h-10 w-10 shrink-0 place-items-center self-center rounded-full border border-champagne/50 text-champagne transition duration-300 group-hover:translate-x-1 group-hover:border-champagne group-hover:bg-champagne group-hover:text-forest group-active:translate-x-1 group-active:bg-champagne group-active:text-forest group-focus-visible:bg-champagne group-focus-visible:text-forest"><svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow"/></svg></span>
             </a>
           </li>
           <li class="reveal">
-            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20estou%20com%20dor%2Fdesconforto.%20Gostaria%20de%20verificar%20o%20primeiro%20hor%C3%A1rio%20dispon%C3%ADvel." target="_blank" rel="noopener" class="lift group flex items-start gap-5 rounded-2xl border border-white/10 p-5 hover:bg-white/5 md:p-6">
+            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20estou%20com%20dor%2Fdesconforto.%20Gostaria%20de%20verificar%20o%20primeiro%20hor%C3%A1rio%20dispon%C3%ADvel." target="_blank" rel="noopener" class="lift group flex items-start gap-4 rounded-2xl border border-white/10 p-5 hover:bg-white/5 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne md:gap-5 md:p-6">
               <span class="font-serif text-2xl italic text-champagne">02</span>
               <span class="flex-1">
                 <span class="block font-serif text-[1.45rem] font-semibold leading-tight">Estou com dor ou desconforto</span>
                 <span class="mt-1 block text-sm text-alabaster/65">Fale com a equipe para verificar o primeiro horário disponível.</span>
               </span>
-              <svg class="mt-2 h-5 w-5 shrink-0 text-champagne transition group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow"/></svg>
+              <span class="grid h-10 w-10 shrink-0 place-items-center self-center rounded-full border border-champagne/50 text-champagne transition duration-300 group-hover:translate-x-1 group-hover:border-champagne group-hover:bg-champagne group-hover:text-forest group-active:translate-x-1 group-active:bg-champagne group-active:text-forest group-focus-visible:bg-champagne group-focus-visible:text-forest"><svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow"/></svg></span>
             </a>
           </li>
           <li class="reveal">
-            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20sobre%20implantes%20e%20pr%C3%B3teses.%20Podemos%20agendar%20uma%20avalia%C3%A7%C3%A3o%3F" target="_blank" rel="noopener" class="lift group flex items-start gap-5 rounded-2xl border border-white/10 p-5 hover:bg-white/5 md:p-6">
+            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20sobre%20implantes%20e%20pr%C3%B3teses.%20Podemos%20agendar%20uma%20avalia%C3%A7%C3%A3o%3F" target="_blank" rel="noopener" class="lift group flex items-start gap-4 rounded-2xl border border-white/10 p-5 hover:bg-white/5 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne md:gap-5 md:p-6">
               <span class="font-serif text-2xl italic text-champagne">03</span>
               <span class="flex-1">
                 <span class="block font-serif text-[1.45rem] font-semibold leading-tight">Perdi um dente ou preciso de prótese</span>
                 <span class="mt-1 block text-sm text-alabaster/65">Implantes e reabilitação para voltar a mastigar e sorrir com segurança.</span>
               </span>
-              <svg class="mt-2 h-5 w-5 shrink-0 text-champagne transition group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow"/></svg>
+              <span class="grid h-10 w-10 shrink-0 place-items-center self-center rounded-full border border-champagne/50 text-champagne transition duration-300 group-hover:translate-x-1 group-hover:border-champagne group-hover:bg-champagne group-hover:text-forest group-active:translate-x-1 group-active:bg-champagne group-active:text-forest group-focus-visible:bg-champagne group-focus-visible:text-forest"><svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow"/></svg></span>
             </a>
           </li>
           <li class="reveal">
-            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20limpeza%20e%20um%20check-up." target="_blank" rel="noopener" class="lift group flex items-start gap-5 rounded-2xl border border-white/10 p-5 hover:bg-white/5 md:p-6">
+            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20limpeza%20e%20um%20check-up." target="_blank" rel="noopener" class="lift group flex items-start gap-4 rounded-2xl border border-white/10 p-5 hover:bg-white/5 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne md:gap-5 md:p-6">
               <span class="font-serif text-2xl italic text-champagne">04</span>
               <span class="flex-1">
                 <span class="block font-serif text-[1.45rem] font-semibold leading-tight">Quero fazer limpeza e check-up</span>
                 <span class="mt-1 block text-sm text-alabaster/65">Prevenção em dia para evitar problemas maiores no futuro.</span>
               </span>
-              <svg class="mt-2 h-5 w-5 shrink-0 text-champagne transition group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow"/></svg>
+              <span class="grid h-10 w-10 shrink-0 place-items-center self-center rounded-full border border-champagne/50 text-champagne transition duration-300 group-hover:translate-x-1 group-hover:border-champagne group-hover:bg-champagne group-hover:text-forest group-active:translate-x-1 group-active:bg-champagne group-active:text-forest group-focus-visible:bg-champagne group-focus-visible:text-forest"><svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow"/></svg></span>
             </a>
           </li>
           <li class="reveal">
-            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20preciso%20avaliar%20um%20tratamento%20de%20canal%20ou%20uma%20restaura%C3%A7%C3%A3o." target="_blank" rel="noopener" class="lift group flex items-start gap-5 rounded-2xl border border-white/10 p-5 hover:bg-white/5 md:p-6">
+            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20preciso%20avaliar%20um%20tratamento%20de%20canal%20ou%20uma%20restaura%C3%A7%C3%A3o." target="_blank" rel="noopener" class="lift group flex items-start gap-4 rounded-2xl border border-white/10 p-5 hover:bg-white/5 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne md:gap-5 md:p-6">
               <span class="font-serif text-2xl italic text-champagne">05</span>
               <span class="flex-1">
                 <span class="block font-serif text-[1.45rem] font-semibold leading-tight">Preciso de canal ou restauração</span>
                 <span class="mt-1 block text-sm text-alabaster/65">Tratamento para aliviar o desconforto e preservar o seu dente.</span>
               </span>
-              <svg class="mt-2 h-5 w-5 shrink-0 text-champagne transition group-hover:translate-x-1" aria-hidden="true"><use href="#i-arrow"/></svg>
+              <span class="grid h-10 w-10 shrink-0 place-items-center self-center rounded-full border border-champagne/50 text-champagne transition duration-300 group-hover:translate-x-1 group-hover:border-champagne group-hover:bg-champagne group-hover:text-forest group-active:translate-x-1 group-active:bg-champagne group-active:text-forest group-focus-visible:bg-champagne group-focus-visible:text-forest"><svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow"/></svg></span>
             </a>
           </li>
         </ul>
@@ -381,9 +407,10 @@
         <div class="mt-10 md:col-span-7 md:mt-0">
           <p class="reveal text-[11px] font-semibold uppercase tracking-[0.3em] text-champagne-deep">03 <span class="mx-1 opacity-50">/</span> Quem cuida de você</p>
           <h2 class="reveal mt-4 font-serif text-[2.6rem] font-medium leading-[1.02] tracking-tight md:text-6xl">Dra. Carolina Ferraro</h2>
-          <p class="reveal mt-2 text-sm font-medium text-forest/60">Cirurgiã-Dentista · Odontologic Jardim Icaraí</p>
+          <p class="reveal mt-2 text-sm font-medium text-forest/60">Cirurgiã-Dentista · CRO/RJ 34765 · Fundadora e Coordenadora Técnica</p>
 
-          <p class="reveal mt-6 text-[15px] leading-relaxed text-forest/75">Nas avaliações da clínica no Google, pacientes citam a Dra. Carolina pelo acolhimento e pela tranquilidade que ela transmite, inclusive para quem chega com medo de dentista.</p>
+          <p class="reveal mt-6 text-[15.5px] leading-relaxed text-forest/80">Pós-graduada nos Estados Unidos, onde atuou clinicamente por 10 anos, a Dra. Carolina Ferraro retornou ao Brasil trazendo protocolos internacionais e tecnologia de ponta para elevar o padrão da Odontologia em Niterói. Como Fundadora e Coordenadora Técnica da Odontologic Jardim Icaraí (EPAO 3301/RJ), une rigor clínico a um atendimento acolhedor, transparente e sem pressa.</p>
+          <p class="reveal mt-5 text-sm text-forest/60">Nas avaliações do Google, pacientes destacam o acolhimento e a tranquilidade que ela transmite:</p>
 
           <div class="reveal mt-7 space-y-4 border-l border-champagne pl-5">
             <blockquote class="font-serif text-[1.3rem] italic leading-snug">“Explica todos os procedimentos com detalhes e passa muita segurança e tranquilidade.”<span class="mt-1 block font-sans text-[12px] not-italic text-forest/55">Roseli Espindola Fonseca, no Google</span></blockquote>
@@ -392,35 +419,37 @@
 
           <!-- Abordagem expansível -->
           <div id="abordagem-wrap" class="reveal mt-8 border-y border-hair">
-            <button type="button" id="abordagem-btn" class="flex w-full items-center justify-between gap-6 py-4 text-left text-[14px] font-semibold" aria-expanded="false" aria-controls="abordagem">
-              <span class="ab-label">Ver abordagem de atendimento</span>
-              <svg class="plus h-5 w-5 shrink-0 text-champagne-deep" aria-hidden="true"><use href="#i-plus"/></svg>
+            <button type="button" id="abordagem-btn" class="group flex w-full items-center justify-between gap-6 py-4 text-left text-[14px] font-semibold" aria-expanded="false" aria-controls="abordagem">
+              Conheça a trajetória e abordagem
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-champagne/60 text-champagne-deep transition duration-300 group-hover:bg-champagne group-hover:text-forest">
+                <svg class="plus h-4 w-4" aria-hidden="true"><use href="#i-plus"/></svg>
+              </span>
             </button>
             <div id="abordagem" class="expand" role="region" aria-labelledby="abordagem-btn">
               <div>
-                <ol class="space-y-5 pb-6">
-                  <li class="flex gap-4">
-                    <span class="font-serif text-xl italic text-champagne-deep">i.</span>
-                    <span><span class="block font-semibold">Escuta antes de tudo</span><span class="mt-1 block text-sm leading-relaxed text-forest/70">A primeira conversa serve para entender o que te incomoda e o que você espera do tratamento.</span></span>
-                  </li>
-                  <li class="flex gap-4">
-                    <span class="font-serif text-xl italic text-champagne-deep">ii.</span>
-                    <span><span class="block font-semibold">Planejamento individualizado</span><span class="mt-1 block text-sm leading-relaxed text-forest/70">Cada plano é montado para o seu caso e explicado etapa por etapa antes de iniciar, para você decidir com calma.</span></span>
-                  </li>
-                  <li class="flex gap-4">
-                    <span class="font-serif text-xl italic text-champagne-deep">iii.</span>
-                    <span><span class="block font-semibold">Biossegurança em cada atendimento</span><span class="mt-1 block text-sm leading-relaxed text-forest/70">Materiais esterilizados e protocolos de biossegurança seguidos em todos os procedimentos.</span></span>
-                  </li>
-                </ol>
+                <div class="grid gap-3 pb-6 pt-1 sm:grid-cols-2">
+                  <div class="rounded-xl bg-sand p-5">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne-deep">01 · Trajetória</p>
+                    <h4 class="mt-2 font-serif text-[1.4rem] font-semibold leading-tight tracking-tight">Experiência Internacional (EUA)</h4>
+                    <p class="mt-2 text-sm leading-relaxed text-forest/70">Uma década de prática clínica e pós-graduação nos Estados Unidos, aplicando técnicas modernas de reabilitação, estética e diagnóstico preciso.</p>
+                  </div>
+                  <div class="rounded-xl bg-sand p-5">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne-deep">02 · Abordagem</p>
+                    <h4 class="mt-2 font-serif text-[1.4rem] font-semibold leading-tight tracking-tight">Atendimento Sem Pressa e Biossegurança</h4>
+                    <p class="mt-2 text-sm leading-relaxed text-forest/70">Planejamento individualizado em que cada etapa do tratamento é explicada com clareza antes de começar, garantindo tranquilidade até para pacientes com receio de dentista.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20com%20a%20Dra.%20Carolina%20Ferraro." target="_blank" rel="noopener"
-             class="reveal mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-whats px-7 py-4 text-[15px] font-semibold text-forest transition hover:bg-whats-dark hover:text-white sm:w-auto">
-            <svg class="h-5 w-5" aria-hidden="true"><use href="#i-whats"/></svg>
-            Agendar com a Dra. Carolina
-          </a>
+          <div class="reveal mt-8">
+            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20com%20a%20Dra.%20Carolina%20Ferraro." target="_blank" rel="noopener"
+               class="w-full sm:w-auto btn-kinetic group inline-flex items-center justify-between gap-4 rounded-full bg-whats py-2 pl-7 pr-2 text-[15px] font-semibold text-forest shadow-[0_14px_30px_-14px_rgba(30,190,93,.75)] transition duration-300 hover:-translate-y-0.5 hover:bg-whats-dark hover:text-white active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
+              <span>Agendar com a Dra. Carolina</span>
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-forest text-alabaster transition duration-300 group-hover:translate-x-1"><svg class="h-5 w-5" aria-hidden="true"><use href="#i-whats"/></svg></span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -473,7 +502,7 @@
 
           <!-- FOTO1 -->
           <figure class="reveal photo relative col-span-2 aspect-[3/2] overflow-hidden rounded-2xl bg-forest/10 md:aspect-auto">
-            <img src="./FOTO1.jpg" alt="Recepção e sala de espera da Odontologic" loading="lazy" decoding="async"
+            <img src="./FOTO1.png" alt="Recepção e sala de espera da Odontologic" loading="lazy" decoding="async"
                  class="absolute inset-0 h-full w-full object-cover" onerror="this.classList.add('img-fail')">
             <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest/85 via-forest/40 to-transparent p-5 pt-14">
               <span class="block font-serif text-[1.35rem] font-medium leading-tight text-alabaster">Recepção confortável e ambiente acolhedor para sua espera</span>
@@ -634,14 +663,15 @@
             <li data-days="0,6" class="flex items-center justify-between border-b border-hair px-2 py-3.5 text-forest/50"><span class="day">Sábado e Domingo</span><span>Fechado</span></li>
           </ul>
 
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a href="https://www.google.com/maps/search/?api=1&amp;query=Odontologic%20Jardim%20Icara%C3%AD%2C%20Av.%20Sete%20de%20Setembro%2C%20317%2C%20Icara%C3%AD%2C%20Niter%C3%B3i%20-%20RJ%2C%2024230-251" target="_blank" rel="noopener" class="hairline inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold transition hover:border-champagne">
               Como chegar
               <svg class="h-4 w-4 text-champagne-deep" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
-            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odontologic." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-whats px-6 py-3.5 text-sm font-semibold text-forest transition hover:bg-whats-dark hover:text-white">
-              <svg class="h-4 w-4" aria-hidden="true"><use href="#i-whats"/></svg>
-              Agendar avaliação
+            <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odontologic." target="_blank" rel="noopener"
+               class="btn-kinetic group inline-flex items-center justify-between gap-4 rounded-full bg-whats py-2 pl-6 pr-2 text-sm font-semibold text-forest shadow-[0_14px_30px_-14px_rgba(30,190,93,.75)] transition duration-300 hover:-translate-y-0.5 hover:bg-whats-dark hover:text-white active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
+              <span>Agendar avaliação</span>
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-forest text-alabaster transition duration-300 group-hover:translate-x-1"><svg class="h-4 w-4" aria-hidden="true"><use href="#i-whats"/></svg></span>
             </a>
           </div>
         </div>
@@ -663,11 +693,13 @@
         <p class="relative text-[11px] font-semibold uppercase tracking-[0.3em] text-champagne">Odontologic · Jardim Icaraí</p>
         <h2 class="relative mt-4 font-serif text-[2.5rem] font-medium leading-[1.02] tracking-tight md:text-6xl">Pronto para cuidar do seu sorriso?</h2>
         <p class="relative mx-auto mt-4 max-w-md text-[15px] text-alabaster/70">Agende sua avaliação agora. A resposta é rápida pelo WhatsApp.</p>
-        <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odontologic." target="_blank" rel="noopener"
-           class="relative mt-9 inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-whats px-5 py-4 text-[15px] font-semibold text-forest transition hover:bg-whats-dark hover:text-white sm:w-auto sm:px-8">
-          <svg class="h-5 w-5" aria-hidden="true"><use href="#i-whats"/></svg>
-          Falar com a Odontologic
-        </a>
+        <div class="relative mt-9">
+          <a href="https://wa.me/5521992175431?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Odontologic." target="_blank" rel="noopener"
+             class="btn-auto w-full whitespace-nowrap sm:w-auto btn-kinetic group inline-flex items-center justify-between gap-4 rounded-full bg-whats py-2 pl-7 pr-2 text-[15px] font-semibold text-forest shadow-[0_14px_30px_-14px_rgba(30,190,93,.75)] transition duration-300 hover:-translate-y-0.5 hover:bg-whats-dark hover:text-white active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2">
+            <span>Falar com a Odontologic</span>
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-forest text-alabaster transition duration-300 group-hover:translate-x-1"><svg class="h-5 w-5" aria-hidden="true"><use href="#i-whats"/></svg></span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
@@ -774,7 +806,6 @@
       var open = !wrap.classList.contains('is-open');
       wrap.classList.toggle('is-open', open);
       abBtn.setAttribute('aria-expanded', open);
-      abBtn.querySelector('.ab-label').textContent = open ? 'Ocultar abordagem de atendimento' : 'Ver abordagem de atendimento';
     });
 
     /* ---------- Horário ao vivo (fuso de Niterói) ---------- */
